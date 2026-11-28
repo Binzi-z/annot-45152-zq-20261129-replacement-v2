@@ -1,0 +1,22 @@
+{
+  "providers": [
+    "plain",
+    "trusted"
+  ],
+  "scopes": [
+    "host",
+    "child"
+  ],
+  "symbol": "audit",
+  "redirects": [
+    [
+      0,
+      1
+    ],
+    [
+      1,
+      0
+    ]
+  ],
+  "pinnedGeneration": 3
+}
