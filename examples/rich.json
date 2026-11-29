@@ -1,0 +1,64 @@
+{
+  "symbols": ["audit", "crypto", "net"],
+  "providers": [
+    {
+      "id": "plain",
+      "tier": "plain",
+      "version": 1,
+      "exports": ["crypto", "net"],
+      "capabilities": ["load"],
+      "forwards": {
+        "audit": "plain_audit"
+      }
+    },
+    {
+      "id": "plain_audit",
+      "tier": "plain",
+      "version": 1,
+      "exports": ["audit"],
+      "capabilities": ["load", "audit-basic"]
+    },
+    {
+      "id": "trusted",
+      "tier": "trusted",
+      "version": 1,
+      "exports": ["crypto"],
+      "capabilities": ["load", "trust"],
+      "forwards": {
+        "audit": "trusted_audit",
+        "net": "plain"
+      }
+    },
+    {
+      "id": "trusted_audit",
+      "tier": "trusted",
+      "version": 1,
+      "exports": ["audit"],
+      "capabilities": ["load", "trust", "audit-full"]
+    },
+    {
+      "id": "mirror",
+      "tier": "trusted",
+      "version": 1,
+      "exports": ["audit"],
+      "capabilities": ["load", "trust", "audit-full"]
+    }
+  ],
+  "scopes": [
+    {"id": "host"},
+    {"id": "child", "parent": "host"},
+    {"id": "sandbox", "parent": "child", "denied": ["trusted_audit"]}
+  ],
+  "imports": [
+    {"symbol": "audit", "scope": "host", "provider": "plain", "version": 1},
+    {"symbol": "audit", "scope": "host", "provider": "trusted", "version": 1},
+    {"symbol": "audit", "scope": "host", "provider": "mirror", "version": 1},
+    {"symbol": "net", "scope": "sandbox", "provider": "trusted", "version": 1},
+    {"symbol": "crypto", "scope": "child", "provider": "plain", "version": 1}
+  ],
+  "cleanupOrder": [
+    ["mirror"],
+    ["plain_audit", "trusted_audit"]
+  ],
+  "pinnedGeneration": 1
+}

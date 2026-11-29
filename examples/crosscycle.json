@@ -1,0 +1,18 @@
+{
+  "symbols": ["probe"],
+  "providers": [
+    {"id": "hostlib", "tier": "plain", "version": 1, "forwards": [
+      {"from": "hostlib", "symbol": "probe", "to": "childlib", "scope": "child"}
+    ]},
+    {"id": "childlib", "tier": "trusted", "version": 1, "forwards": [
+      {"from": "childlib", "symbol": "probe", "to": "hostlib", "scope": "host"}
+    ]}
+  ],
+  "scopes": [
+    {"id": "host"},
+    {"id": "child", "parent": "host"}
+  ],
+  "imports": [
+    {"symbol": "probe", "scope": "host", "provider": "hostlib", "version": 1}
+  ]
+}
